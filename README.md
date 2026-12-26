@@ -1,4 +1,4 @@
-# Project-List
+# learn-frontend-projects
 
 <!-- markdownlint-disable MD013 MD033 -->
 
@@ -11,7 +11,7 @@ A collection of small, interactive projects designed to help you learn and explo
 
 ## Table of Contents
 
-- [Project-List](#project-list)
+- [learn-frontend-projects](#learn-frontend-projects)
   - [Table of Contents](#table-of-contents)
   - [Purpose](#purpose)
   - [Tech Stack](#tech-stack)
@@ -49,7 +49,7 @@ This repository serves as a learning resource and inspiration for developers who
 ## Project Structure
 
 ```text
-Project-List/
+learn-frontend-projects/
 ├── frontend/              # Frontend React application
 │   ├── node_modules/      # Dependencies
 │   ├── public/            # Static files and assets
@@ -122,8 +122,8 @@ Follow these steps to set up and use the project:
 1. **Clone the Repository**
 
    ```bash
-   git clone https://github.com/Youchenjiang/Project-List.git
-   cd Project-List
+   git clone https://github.com/Youchenjiang/learn-frontend-projects.git
+   cd learn-frontend-projects
    ```
 
 2. **Install Dependencies and Start the Application**

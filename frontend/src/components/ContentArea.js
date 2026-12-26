@@ -45,7 +45,7 @@ const ContentArea = () => {
                             }}
                         >×</button>
                     </div>                    <iframe 
-                        src={`${window.location.origin}/Project-List/projects/project-intro.html`}
+                        src={`${window.location.origin}/learn-frontend-projects/projects/project-intro.html`}
                         title="Project Introduction"
                         style={{
                             width: '100%',

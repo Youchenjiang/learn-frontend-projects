@@ -34,7 +34,7 @@
 清理後的專案結構更加精簡明確：
 
 ```text
-Project-List/
+learn-frontend-projects/
 ├── .gitignore                # 新增的 git 忽略文件
 ├── README.md                 # 主要文件
 ├── README_zh.md              # 中文版文件
