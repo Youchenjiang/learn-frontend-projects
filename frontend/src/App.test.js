@@ -6,7 +6,7 @@ const clickSidebar = (icon) => fireEvent.click(screen.getByRole('button', { name
 const openProjectInfo = () => {
     render(<App />);
     clickSidebar('ℹ️');
-    expect(screen.queryByTitle('Project Introduction')).not.toBeNull();
+    expect(screen.getByTitle('Project Introduction')).not.toBeNull();
 };
 
 test('choosing a project leaves the project introduction', () => {
@@ -24,7 +24,7 @@ test('the home button leaves the project introduction', () => {
     clickSidebar('🏠');
 
     expect(screen.queryByTitle('Project Introduction')).toBeNull();
-    expect(screen.queryByText('專案管理系統')).not.toBeNull();
+    expect(screen.getByText('專案管理系統')).not.toBeNull();
 });
 
 test('the close button leaves the project introduction', () => {
@@ -41,6 +41,6 @@ test('the project introduction can be opened from a project', () => {
 
     clickSidebar('ℹ️');
 
-    expect(screen.queryByTitle('Project Introduction')).not.toBeNull();
+    expect(screen.getByTitle('Project Introduction')).not.toBeNull();
     expect(screen.queryByTitle('Project Content')).toBeNull();
 });
