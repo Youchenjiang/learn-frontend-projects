@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext } from 'react';
+import React, { createContext, useCallback, useState, useContext } from 'react';
 import { projects } from '../data/projects.js';
 
 // 創建Context
@@ -6,8 +6,14 @@ const ProjectContext = createContext();
 
 // 創建Provider組件
 export const ProjectProvider = ({ children }) => {
-    const [selectedProject, setSelectedProject] = useState(null);
+    const [selectedProject, setSelectedProjectState] = useState(null);
     const [showProjectInfo, setShowProjectInfo] = useState(false);
+
+    // 選擇專案或回首頁時一併離開專案介紹，否則介紹頁會一直蓋住選擇的內容
+    const setSelectedProject = useCallback((projectPath) => {
+        setSelectedProjectState(projectPath);
+        setShowProjectInfo(false);
+    }, []);
     
     // 獲取當前選中項目的詳細信息
     const currentProject = selectedProject 

@@ -51,12 +51,18 @@
 
 .project-info-page {
     position: relative;
+    box-sizing: border-box;
     height: 100%;
     padding: 20px;
     background-color: #f8f9fa;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     overflow: hidden;
+}
+
+/* 讓 iframe 排在標題列下方，不要蓋住標題和關閉按鈕 */
+.content-area .project-info-page iframe {
+    position: static;
 }
 
 .project-info-header {
