@@ -1,3 +1,3 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>frame</title>
 <style>body{margin:0;background:#999;display:flex;gap:20px;padding:10px;font:14px sans-serif}iframe{width:390px;height:780px;border:0;background:#fff;display:block}</style></head>
-<body><div>before<iframe title="before" src="https://youchenjiang.github.io/learn-frontend-projects/"></iframe></div><div>after<iframe title="after" src="index.html"></iframe></div></body></html>
+<body><div>before<iframe title="before" src="https://youchenjiang.github.io/learn-frontend-projects/"></iframe></div><div>after<iframe title="after" src="index.html"></iframe></div><script>const w=new URLSearchParams(location.search).get("w");if(w){document.querySelector("div").remove();document.querySelector("iframe").style.width=w+"px"}</script></body></html>
