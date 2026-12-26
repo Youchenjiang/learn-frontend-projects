@@ -18,7 +18,7 @@ const Sidebar = ({ isMenuOpen, onSelect }) => {
             const timer = setTimeout(() => setIsTransitioning(false), 300);
             return () => clearTimeout(timer);
         }
-    }, [isSidebarExpanded]);    // 處理專案介紹顯示
+    }, [isSidebarExpanded, isMenuOpen]);    // 處理專案介紹顯示
     const { setShowProjectInfo } = useProject();
     const handleProjectInfoClick = () => {
         setSelectedProject(null);

@@ -66,7 +66,7 @@ const ContentArea = () => {
                 <div className="welcome-page">
                     <h1>專案管理系統</h1>
                     <p className="desktop-hint">點擊側邊欄的專案來查看不同的效果示範</p>
-                    <p className="mobile-hint">點左上角的 ☰ 選擇專案，查看不同的效果示範</p>
+                    <p className="mobile-hint">點左上角的 ☰ 選擇專案</p>
                 </div>
             );
         }
