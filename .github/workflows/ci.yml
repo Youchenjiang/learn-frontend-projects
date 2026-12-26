@@ -1,8 +1,7 @@
 # ==============================================================================
 # 🚀 Continuous Integration (CI) Pipeline
 #
-# Automatically tailored to the project archetype by init-project.ps1 based on
-# build commands (lint / test / build) in presets.json and tools/project.json.
+# Runs lint, tests and build for the React app in frontend/.
 # ==============================================================================
 
 name: CI

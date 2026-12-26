@@ -5,7 +5,7 @@
 
 set -e
 
-# --- BEGIN python-launcher (identical in commit-msg and pre-push; keep in sync) ---
+# --- BEGIN python-launcher ---
 # Hooks run under the POSIX sh that Git ships, so they work the same on Windows and
 # Linux. The checks themselves live in Python, which must be found explicitly: on
 # Windows "python" is often the Microsoft Store stub (exit 49, runs nothing).
