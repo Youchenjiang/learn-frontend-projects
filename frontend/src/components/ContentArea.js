@@ -35,8 +35,8 @@ const ContentArea = () => {
                             onClick={() => setShowProjectInfo(false)}
                             style={{
                                 position: 'absolute',
-                                right: '20px',
-                                top: '20px',
+                                right: '0',
+                                top: '0',
                                 background: 'none',
                                 border: 'none',
                                 fontSize: '24px',
