@@ -136,7 +136,7 @@ or
 
 ### 3. Safety Rules
 - **NEVER** run `git push` or `git push --force` automatically. Only commit locally unless explicit push authorization is granted.
-- **Bootstrap push**: the pre-push hook allows a direct push to `master` only while the remote has no branches at all (the first push of a new repository); commit lint and tests still run. Never use `--no-verify` for it.
+- Never push directly to `master`; every change goes through a pull request.
 
 ### 4. Separation of Concerns & Anti-Free-Riding Rule
 - **Orthogonal Categorization, NOT Fixed Quotas**: Commits must be separated by their technical nature, but PRs are never forced into a fixed number of commits (small PRs can have 1-2 commits, larger PRs can have multiple atomic commits).
@@ -152,18 +152,11 @@ or
 - **No Compound or Sequence Suffixes**: Never concatenate unrelated topic words, and never use sequence suffixes such as `-pr2` or `phase-1`.
 - **Strict Word & Length Limits**:
   - The branch suffix must consist of **2 to 3 words** separated by hyphens (e.g. `feat/user-auth` or `fix/jwt-expiry`).
-  - The branch suffix length must **NOT exceed 25 characters** (enforced by `branch_policy.py`).
+  - The branch suffix length must **NOT exceed 25 characters** (rules in `tools/branch_policy.py`; not checked automatically).
 
-### 6. Pull Request Toolchain & Submission Protocol
-- **Primary PR Toolchain (`pr_tool.py`)**: Use `python tools/pr_tool.py` (or `scripts/pr_tool.py`) as the standard PR operations entry point:
-  - `prepare`: Fast preflight verifying branch naming, clean worktree, and commit messages.
-  - `push`: Separately authorized branch publication running the pre-push gate.
-  - `create`: Separately authorized PR creation with validation against the PR template.
-  - `verify`: Combined acceptance checking CI status, SonarCloud quality gate, and open review threads.
-  - `diagnose`: Automatic failure log and check run diagnostic extraction.
-  - `threads`: Lists all unresolved review threads with file locations and comment summaries.
-  - `resolve`: Safe GraphQL-based review thread resolution upon explicit user authorization (supports single `--thread <id>` or batch `--all`).
-- **PR Content Generator (`pr_helper.py`)**: Use `python tools/pr_helper.py generate` to auto-extract and structure PR body drafts from commit history.
+### 6. Pull Request Submission Protocol
+- **PR Description**: Start from `.github/pull_request_template.md` and check the draft with `python tools/pr_preflight.py --check-body <path>`, the same check that runs on the pull request.
+- **Commit Messages**: Check a branch with `python tools/lint_commits.py --base origin/master`. The optional `commit-msg` hook runs the same rules; enable it with `node scripts/install-hooks.mjs`.
 - **Bypass Shell String Escaping**: Never pass raw markdown text directly via CLI string arguments. Always write the PR body to a file and pass `--body-file <path>` to eliminate Windows/PowerShell escape stripping and markdown truncation.
 - **Atomic Label Assignment**: Always pass `--label` during initial PR creation to avoid race conditions with GitHub Actions policy workflows triggering on the `opened` event.
 
@@ -175,8 +168,8 @@ or
 ### 8. PR Review Safety & Closure Protocol (Non-negotiable)
 - Never create, reply to, edit, repost, or delete GitHub PR review comments or conversation comments. Autonomous comment replies are prohibited. Do not use comments to announce a fix.
 - **Mandatory Review Thread Closure Protocol**:
-  - Whenever `pr_tool.py verify` reports unresolved review threads, the agent **MUST NEVER report the check as "passed" or "clean"**.
-  - Review threads never resolve automatically; after pushing verified fixes and verifying CI is green, the agent **MUST immediately and proactively** list every open thread (whether active or outdated), cite the commit that fixed it, and explicitly request user authorization to resolve that thread ID via `pr_tool.py resolve`.
+  - Whenever a pull request has unresolved review threads, the agent **MUST NEVER report the check as "passed" or "clean"**.
+  - Review threads never resolve automatically; after pushing verified fixes and verifying CI is green, the agent **MUST immediately and proactively** list every open thread (whether active or outdated), cite the commit that fixed it, and explicitly request user authorization to resolve that thread.
   - Never wait for the user to notice or remind about open threads.
 
 ### 9. Pull Request Merge Authority (Absolute Human-Only Gate)
