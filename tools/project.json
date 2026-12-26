@@ -1,0 +1,37 @@
+{
+  "name": "learn-frontend-projects",
+  "archetype": "web-spa",
+  "ecosystem": "node",
+  "flow": "pr",
+  "features": [
+    "bot-pr-exempt"
+  ],
+  "scopes": [
+    "core",
+    "app",
+    "ui",
+    "style",
+    "render",
+    "sim",
+    "test",
+    "docs",
+    "ci",
+    "deps",
+    "spec",
+    "rules",
+    "setup",
+    "quality",
+    "agent",
+    "chore"
+  ],
+  "build": {
+    "lint": "npm run lint",
+    "test": "npm test",
+    "build": "npm run build"
+  },
+  "release": {
+    "strategy": "none",
+    "versionFile": "",
+    "syncFiles": []
+  }
+}
