@@ -27,8 +27,9 @@
   opacity: 0;
   transform: translateX(-10px);
   transition: opacity 0.3s ease, transform 0.3s ease;
-  white-space: nowrap;
-  width: 0; /* 收縮時寬度為0 */
+  /* 展開後（250px）的剩餘寬度。寬度固定，側邊欄展開、收合時文字只會被遮住，不會重新換行 */
+  flex: 0 0 166px;
+  margin-left: 5px;
   overflow: hidden;
 }
 
@@ -36,8 +37,6 @@
 .sidebar.transitioning .project-text {
   opacity: 1;
   transform: translateX(0);
-  width: calc(100% - 60px); /* 展開時佔據剩餘空間 */
-  margin-left: 5px; /* 添加一些左邊距 */
 }
 
 /* 使用JS控制展開，不再使用hover */
@@ -56,8 +55,8 @@
 .project-item {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 8px 0;
+  justify-content: flex-start;
+  padding: 8px 10px; /* 40px 圖示在 60px 側邊欄裡置中 */
   margin: 4px 0;
   border-radius: 5px;
   background: rgba(255, 255, 255, 0.1);
@@ -102,16 +101,12 @@
   color: #61dafb;
   transition: all 0.3s ease;
   position: relative;
-  margin: 0 auto; /* 收縮時保持居中 */
+  flex-shrink: 0;
+  margin: 0 15px 0 0;
 }
 
 .sidebar.expanded .project-item {
-  justify-content: flex-start;
   padding: 8px 12px;
-}
-
-.sidebar.expanded .project-icon {
-  margin: 0 15px 0 0; /* 展開時左右margin改變，不再是auto */
 }
 
 /* 移除transitioning時的特殊樣式，讓過渡更平滑 */

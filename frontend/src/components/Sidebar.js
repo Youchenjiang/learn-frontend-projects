@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useLayoutEffect } from 'react';
 import { useProject } from '../context/ProjectContext';
 import '../styles/sidebar.css';
 
@@ -7,8 +7,8 @@ const Sidebar = ({ isMenuOpen, onSelect }) => {
     const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);
     const [isTransitioning, setIsTransitioning] = useState(false);
 
-    // 處理過渡效果
-    useEffect(() => {
+    // 處理過渡效果。要在畫面更新前完成，否則收合的第一格畫面會沒有文字
+    useLayoutEffect(() => {
         if (isSidebarExpanded) {
             setIsTransitioning(true);
             const timer = setTimeout(() => setIsTransitioning(false), 350);
