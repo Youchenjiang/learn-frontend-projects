@@ -36,3 +36,7 @@ Thumbs.db
 # 暫存文件
 /tmp
 /temp
+
+# Python 工具快取
+__pycache__/
+*.py[cod]

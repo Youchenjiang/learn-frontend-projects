@@ -1,0 +1,53 @@
+# ==============================================================================
+# 🚀 Continuous Integration (CI) Pipeline
+#
+# Runs lint, tests and build for the React app in frontend/.
+# ==============================================================================
+
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+# A new push to the same pull request supersedes the run still in progress.
+# Pushes to main are never cancelled, so every merged commit keeps a full result.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Continuous Integration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # /* CI_STEPS_PLACEHOLDER_START */
+      # The Node project lives in frontend/, so every step runs there.
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Code Quality (Lint)
+        working-directory: frontend
+        run: npm run lint
+      - name: Run Tests
+        working-directory: frontend
+        # react-scripts exits 1 when no test file exists yet.
+        run: npm test -- --watchAll=false --passWithNoTests
+      - name: Build Project
+        working-directory: frontend
+        run: npm run build
+      # /* CI_STEPS_PLACEHOLDER_END */
