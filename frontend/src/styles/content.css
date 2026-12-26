@@ -80,3 +80,61 @@
     color: #333;
     transform: scale(1.1);
 }
+
+.mobile-hint {
+  display: none;
+}
+
+@media (max-width: 768px), (hover: none) {
+  /* 連結已移到頂端列，不再蓋住作品 */
+  .reference-info,
+  .desktop-hint {
+    display: none;
+  }
+
+  .mobile-hint {
+    display: block;
+  }
+
+  .welcome-page {
+    box-sizing: border-box;
+    padding: 20px;
+  }
+
+  /* 蓋過 ContentArea.js 的行內高度，讓作品填滿畫面 */
+  .project-container iframe {
+    height: 100% !important;
+    border-radius: 0 !important;
+  }
+
+  .project-info-page {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .project-info-header {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 48px;
+    margin-bottom: 0;
+    padding-left: 16px;
+  }
+
+  .project-info-header h1 {
+    font-size: 20px;
+  }
+
+  .close-button {
+    width: 48px;
+    height: 48px;
+  }
+
+  .content-area .project-info-page iframe {
+    flex: 1;
+    min-height: 0;
+    border-radius: 0 !important;
+  }
+}

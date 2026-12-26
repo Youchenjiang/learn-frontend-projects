@@ -37,3 +37,88 @@
   left: 0;
   background: white;
 }
+
+/* 手機版頂端列，電腦版不顯示 */
+.mobile-header,
+.menu-backdrop {
+  display: none;
+}
+
+/* 手機版：窄螢幕，或無法用滑鼠移上去展開側邊欄的觸控裝置 */
+@media (max-width: 768px), (hover: none) {
+  .app-container {
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 52px;
+    padding: 0 4px;
+    background-color: #282c34;
+    color: white;
+  }
+
+  .menu-button {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .menu-button:focus-visible,
+  .mobile-reference:focus-visible {
+    outline: 2px solid #61dafb;
+    outline-offset: -4px;
+  }
+
+  .mobile-title {
+    flex: 1;
+    min-width: 0;
+    padding: 0 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: bold;
+  }
+
+  .mobile-reference {
+    flex-shrink: 0;
+    padding: 14px 12px;
+    color: #61dafb;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 52px 0 0;
+    z-index: 90;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .main-content,
+  .sidebar:hover + .main-content {
+    min-width: 0;
+    min-height: 0;
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .content-area {
+    min-height: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: auto;
+  }
+}
