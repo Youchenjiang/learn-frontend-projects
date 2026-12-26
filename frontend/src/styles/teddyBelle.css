@@ -595,16 +595,58 @@
 }
 
 /* 響應式設計 */
-@media (max-width: 768px) {
+@media (max-width: 768px), (hover: none) {
+  .teddy-belle-container {
+    height: auto;
+    min-height: 100%;
+    max-height: none;
+    padding: 12px;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .character-selection {
+    margin-bottom: 12px;
+  }
+
   .interaction-area {
+    flex: 1 0 auto;
     flex-direction: column;
+    gap: 12px;
+    margin-bottom: 12px;
+    overflow: visible;
   }
-  
-  .character-display, .conversation-area {
-    width: 100%;
+
+  .character-display {
+    flex: none;
+    padding: 12px;
   }
-  
-  .teddy-character, .belle-character {
-    transform: scale(0.8);
+
+  .character-display .teddy-character,
+  .character-display .belle-character {
+    width: 160px;
+    height: 200px;
+  }
+
+  .conversation-area {
+    flex: 1 0 260px;
+  }
+
+  .message-input input {
+    min-width: 0;
+    font-size: 16px; /* 小於 16px 時 iOS 會在輸入時自動放大頁面 */
+  }
+
+  .message-input button {
+    flex-shrink: 0;
+  }
+
+  .action-buttons {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .action-buttons button {
+    padding: 12px 14px;
   }
 }
