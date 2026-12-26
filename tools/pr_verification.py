@@ -69,7 +69,7 @@ def _pr_problems(pr, remote_sha):
     if pr.get("state") == "OPEN" and pr["headRefOid"] != remote_sha:
         problems.append("PR HEAD differs from remote SHA")
     for key, expected, message in (
-            ("baseRefName", "main", "PR target is not main"),
+            ("baseRefName", "master", "PR target is not master"),
             ("state", "OPEN", "PR is not open")):
         if pr.get(key) != expected:
             problems.append(message)

@@ -54,7 +54,7 @@ class CreateTests(unittest.TestCase):
             with patch.object(pr_creation, "current_branch", return_value=sha), \
                  patch.object(pr_creation, "_metadata"), \
                  patch.object(pr_creation, "_read", return_value=(
-                     '{"number":123,"headRefOid":"' + sha + '","baseRefName":"main",'
+                     '{"number":123,"headRefOid":"' + sha + '","baseRefName": "master",'
                      '"url":"https://github.com/user/repo/pull/123"}')), \
                  patch.object(pr_creation, "executable", return_value="/bin/gh"), \
                  patch.object(pr_creation.subprocess, "run") as runner:
@@ -76,8 +76,8 @@ class CreateTests(unittest.TestCase):
             ("git", "rev-parse", "HEAD"): sha,
             ("git", "branch", "--show-current"): "feature/valid-workflow",
             ("git", "status", "--porcelain"): "",
-            ("git", "rev-parse", "origin/main"): "b" * 40,
-            ("git", "ls-remote", "--heads", "origin", "main"): "b" * 40 + "\trefs/heads/main",
+            ("git", "rev-parse", "origin/master"): "b" * 40,
+            ("git", "ls-remote", "--heads", "origin", "master"): "b" * 40 + "\trefs/heads/master",
             ("gh", "pr", "list", "--state", "all", "--head", "feature/valid-workflow",
              "--repo", "user/repo", "--json", "number"): '[{"number":123}]'}
         with self.assertRaisesRegex(RuntimeError, "existing"), \

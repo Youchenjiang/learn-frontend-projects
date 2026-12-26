@@ -116,7 +116,7 @@ class PrToolTests(unittest.TestCase):
 
     def test_remote_terminal_controls_are_neutralized(self):
         payload = {"number": 177, "title": "safe\x1b[2Jspoof", "url": "https://example.test/\x1b[H",
-                   "baseRefName": "main", "headRefName": "feature/a", "state": "OPEN",
+                   "baseRefName": "master", "headRefName": "feature/a", "state": "OPEN",
                    "statusCheckRollup": [{"name": "build\x1b[2J", "conclusion": "SUCCESS"}]}
         with patch.object(pr_tool, "inspect", return_value=payload), \
              patch.object(pr_tool, "print_review", return_value=[]), \
@@ -357,7 +357,7 @@ class PrToolTests(unittest.TestCase):
                 return "https://github.com/Youchenjiang/Clickra.git"
             if argv[:3] == ["gh", "pr", "view"]:
                 return json.dumps({"number": 177, "title": "Test", "url": "https://example.test/pr",
-                                   "baseRefName": "main", "headRefName": "feature/a", "state": "OPEN",
+                                   "baseRefName": "master", "headRefName": "feature/a", "state": "OPEN",
                                    "statusCheckRollup": [{"name": "build", "conclusion": "SUCCESS"}]})
             return json.dumps({"data": {"repository": {"pullRequest": {"reviewThreads": {
                 "nodes": [], "pageInfo": {"hasNextPage": False, "endCursor": None}

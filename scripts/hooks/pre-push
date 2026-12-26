@@ -55,7 +55,7 @@ run_py() {
   "$PYTHON" ${PYTHON_ARG:-} "$@"
 }
 # --- END python-launcher ---
-echo "[pre-push] Checking latest remote main, branch ancestry and commit policy..."
+echo "[pre-push] Checking latest remote master, branch ancestry and commit policy..."
 if [ "$#" -ge 2 ]; then
   push_updates=$(cat)
 else

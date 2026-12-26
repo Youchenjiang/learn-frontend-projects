@@ -16,7 +16,7 @@ import pr_verification
 
 class VerificationTests(unittest.TestCase):
     def test_new_code_duplication_is_reported_without_new_zero_policy(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "OPEN",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "OPEN",
               "statusCheckRollup": [{"name": name, "conclusion": "SUCCESS"}
                                     for name in pr_verification.REQUIRED]}
         quality = {"metrics": {"new_duplicated_lines_density": "0.2"},
@@ -32,7 +32,7 @@ class VerificationTests(unittest.TestCase):
         self.assertIn("SonarQube quality gate not passed", result["problems"])
 
     def test_dependency_scan_is_required_only_for_matching_changed_paths(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "OPEN",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "OPEN",
               "statusCheckRollup": [{"name": name, "conclusion": "SUCCESS"}
                                     for name in pr_verification.REQUIRED]}
         report = {"counts": {"unresolved": 0}, "sonar": {"total": 0}}
@@ -45,7 +45,7 @@ class VerificationTests(unittest.TestCase):
                             for error in result["problems"]))
 
     def test_pending_skipped_and_findings_never_report_green(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master",
               "statusCheckRollup": [{"name": "CI", "status": "IN_PROGRESS"},
                                     {"name": "Sourcery", "conclusion": "SKIPPED"}]}
         report = {"counts": {"unresolved": 1}, "sonar": {"total": 2},
@@ -58,7 +58,7 @@ class VerificationTests(unittest.TestCase):
                          result["unresolved_thread_details"])
 
     def test_clean_snapshot_passes_with_explicit_skips(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "OPEN",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "OPEN",
               "statusCheckRollup": [{"name": name, "conclusion": "SUCCESS"} for name in pr_verification.REQUIRED] + [
                                     {"name": "Sourcery", "conclusion": "SKIPPED"}]}
         report = {"counts": {"unresolved": 0}, "sonar": {"total": 0}}
@@ -67,7 +67,7 @@ class VerificationTests(unittest.TestCase):
         self.assertEqual(["Sourcery"], result["skipped"])
 
     def test_verify_includes_live_check_status_urls_and_required_flags(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "OPEN",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "OPEN",
               "statusCheckRollup": [{"name": name, "conclusion": "SUCCESS",
                                      "detailsUrl": "https://github.com/example/check"}
                                     for name in pr_verification.REQUIRED] + [
@@ -111,7 +111,7 @@ class VerificationTests(unittest.TestCase):
 
     def test_missing_required_check_blocks_readiness(self):
         sample = next(iter(pr_verification.REQUIRED))
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "OPEN",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "OPEN",
               "statusCheckRollup": [{"name": name, "conclusion": "SUCCESS"}
                                     for name in pr_verification.REQUIRED
                                     if name != sample]}
@@ -121,7 +121,7 @@ class VerificationTests(unittest.TestCase):
         self.assertTrue(any(sample in issue for issue in result["problems"]))
 
     def test_merged_deleted_branch_reports_historical_checks(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "MERGED",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "MERGED",
               "statusCheckRollup": [{"name": name, "conclusion": "SUCCESS"}
                                     for name in pr_verification.REQUIRED]}
         report = {"counts": {"unresolved": 0}, "sonar": {"total": 0}}
@@ -132,7 +132,7 @@ class VerificationTests(unittest.TestCase):
         self.assertIn("PR is not open", result["problems"])
 
     def test_open_missing_remote_sha_remains_blocked(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "OPEN",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "OPEN",
               "statusCheckRollup": [{"name": name, "conclusion": "SUCCESS"}
                                     for name in pr_verification.REQUIRED]}
         report = {"counts": {"unresolved": 0}, "sonar": {"total": 0}}
@@ -142,7 +142,7 @@ class VerificationTests(unittest.TestCase):
 
     def test_merged_historical_checks_do_not_hide_failed_checks(self):
         sample = next(iter(pr_verification.REQUIRED))
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "MERGED",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "MERGED",
               "statusCheckRollup": [{"name": name, "conclusion": "FAILURE" if name == sample else "SUCCESS"}
                                     for name in pr_verification.REQUIRED]}
         report = {"counts": {"unresolved": 0}, "sonar": {"total": 0}}
@@ -151,7 +151,7 @@ class VerificationTests(unittest.TestCase):
         self.assertTrue(any(sample in problem for problem in result["problems"]))
 
     def test_closed_unmerged_pr_not_ready(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "CLOSED",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "CLOSED",
               "statusCheckRollup": [{"name": name, "conclusion": "SUCCESS"}
                                     for name in pr_verification.REQUIRED]}
         report = {"counts": {"unresolved": 0}, "sonar": {"total": 0}}
@@ -167,7 +167,7 @@ class VerificationTests(unittest.TestCase):
                                       remote_sha="a" * 40)
 
     def test_absent_provider_is_not_considered_passing(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "OPEN",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "OPEN",
               "statusCheckRollup": [{"name": "CI", "conclusion": "SUCCESS"}]}
         result = pr_verification.summarize(
             pr, {"counts": {"unresolved": 0}, "sonar": {"total": 0}}, remote_sha="a" * 40)
@@ -175,7 +175,7 @@ class VerificationTests(unittest.TestCase):
         self.assertIn("Missing required check: DeepSource: Python", result["problems"][-1])
 
     def test_skipped_required_provider_blocks_acceptance(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "OPEN",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "OPEN",
               "statusCheckRollup": [{"name": name, "conclusion": "SKIPPED" if name == "DeepSource: Python" else "SUCCESS"}
                                     for name in pr_verification.REQUIRED]}
         report = {"counts": {"unresolved": 0}, "sonar": {"total": 0}}
@@ -185,7 +185,7 @@ class VerificationTests(unittest.TestCase):
 
 
     def test_unaddressed_top_level_finding_blocks_acceptance(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "OPEN",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "OPEN",
               "statusCheckRollup": [{"name": name, "conclusion": "SUCCESS"}
                                     for name in pr_verification.REQUIRED]}
         report = {"counts": {"unresolved": 0}, "sonar": {"total": 0},
@@ -199,7 +199,7 @@ class VerificationTests(unittest.TestCase):
         self.assertFalse(result["top_level_findings"][0]["addressed"])
 
     def test_addressed_historical_finding_is_recorded_without_blocking(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "OPEN",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "OPEN",
               "statusCheckRollup": [{"name": name, "conclusion": "SUCCESS"}
                                     for name in pr_verification.REQUIRED]}
         pr["body"] = "Addressed @reviewer in commit abc1234."
@@ -212,7 +212,7 @@ class VerificationTests(unittest.TestCase):
         self.assertTrue(result["top_level_findings"][0]["addressed"])
 
     def test_review_stating_no_findings_does_not_block(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "OPEN",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "OPEN",
               "statusCheckRollup": [{"name": name, "conclusion": "SUCCESS"}
                                     for name in pr_verification.REQUIRED]}
         report = {"counts": {"unresolved": 0}, "sonar": {"total": 0},
@@ -224,7 +224,7 @@ class VerificationTests(unittest.TestCase):
         self.assertEqual([], result["top_level_findings"])
 
     def test_new_code_duplication_ceiling_is_opt_in(self):
-        pr = {"headRefOid": "a" * 40, "baseRefName": "main", "state": "OPEN",
+        pr = {"headRefOid": "a" * 40, "baseRefName": "master", "state": "OPEN",
               "statusCheckRollup": [{"name": name, "conclusion": "SUCCESS"}
                                     for name in pr_verification.REQUIRED]}
         quality = {"metrics": {"new_duplicated_lines_density": "0.2"},

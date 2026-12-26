@@ -8,14 +8,14 @@ import shutil
 import subprocess
 import re
 
-MAIN_REF = "origin/main"
+MAIN_REF = "origin/master"
 DIFF_TARGET_PATTERN = re.compile(rf"^{re.escape(MAIN_REF)}\.\.\.(?:HEAD|[0-9a-fA-F]{{40}})\Z")
 GIT_READ_OPERATIONS = {
     ("branch", "--show-current"),
     ("remote", "get-url", "origin"),
     ("rev-parse", "HEAD"),
     ("rev-parse", MAIN_REF),
-    ("ls-remote", "--heads", "origin", "main"),
+    ("ls-remote", "--heads", "origin", "master"),
     ("ls-remote", "--tags", "origin"),
     ("merge-base", "--is-ancestor", MAIN_REF, "HEAD"),
     ("log", "--format=%B%x00", f"{MAIN_REF}..HEAD"),

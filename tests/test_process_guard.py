@@ -39,9 +39,9 @@ class ProcessGuardTests(unittest.TestCase):
         with patch.object(process_guard.shutil, "which", return_value=str(fake)), \
              patch.object(process_guard.subprocess, "run") as run:
             process_guard.invoke(["git", "diff", "-z", "--name-only", "--no-renames",
-                                 "origin/main..." + "a" * 40])
+                                 "origin/master..." + "a" * 40])
             self.assertEqual(1, run.call_count)
-            for target in ("origin/main...evil", "origin/main..HEAD", "HEAD"):
+            for target in ("origin/master...evil", "origin/master..HEAD", "HEAD"):
                 with self.subTest(target=target), self.assertRaises(ValueError):
                     process_guard.invoke(["git", "diff", "-z", "--name-only",
                                          "--no-renames", target])

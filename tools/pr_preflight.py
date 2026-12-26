@@ -116,7 +116,7 @@ def _check_pushed_ref(pushed_ref, pushed_oid):
     errors = []
     branch = git("branch", "--show-current").stdout.strip()
     if not branch or branch in ("main", "master"):
-        errors.append("push must come from a named non-main development branch")
+        errors.append("push must come from a named non-master development branch")
     errors.extend(validate_branch_name(branch))
     if pushed_ref:
         if pushed_ref != f"refs/heads/{branch}":
@@ -131,7 +131,7 @@ def _check_pushed_ref(pushed_ref, pushed_oid):
 def _check_commit_range(base):
     errors = []
     if git("merge-base", "--is-ancestor", base, "HEAD").returncode:
-        errors.append("branch is not based on latest origin/main; rebuild/rebase and revalidate")
+        errors.append("branch is not based on latest origin/master; rebuild/rebase and revalidate")
     commits = git("log", "--format=%B%x00", f"{base}..HEAD")
     if commits.returncode:
         errors.append("cannot read commit range")
@@ -141,7 +141,7 @@ def _check_commit_range(base):
                 errors.extend(f"commit {n}: {e}" for e in validate_message(message.strip()))
     diff = git("diff", "--quiet", base, "HEAD")
     if diff.returncode == 0:
-        errors.append("PR branch has no changes against latest origin/main")
+        errors.append("PR branch has no changes against latest origin/master")
     elif diff.returncode != 1:
         errors.append("cannot verify branch changes against base")
     return errors
@@ -150,13 +150,13 @@ def _check_commit_range(base):
 def _check_history(base, pushed_ref=None, pushed_oid=None):
     errors = _check_pushed_ref(pushed_ref, pushed_oid)
     local = git("rev-parse", base)
-    remote = git("ls-remote", "--heads", "origin", "main")
+    remote = git("ls-remote", "--heads", "origin", "master")
     if local.returncode or remote.returncode or not remote.stdout.strip():
-        errors.append("cannot verify current origin/main against remote; fetch and retry")
+        errors.append("cannot verify current origin/master against remote; fetch and retry")
     else:
         sha = remote.stdout.split()[0]
         if local.stdout.strip() != sha:
-            errors.append("origin/main is stale; fetch and rebuild before push")
+            errors.append("origin/master is stale; fetch and rebuild before push")
         errors.extend(_check_commit_range(base))
     return errors
 
@@ -222,17 +222,17 @@ def _check(base, body_file, pushed_ref, pushed_oid, metadata=None):
             errors.append("PR body file missing")
         else:
             errors.extend(validate_pr_body(path.read_text(encoding="utf-8"), metadata))
-    remote = git("ls-remote", "--heads", "origin", "main")
+    remote = git("ls-remote", "--heads", "origin", "master")
     local = git("rev-parse", base)
     if remote.returncode or local.returncode or not remote.stdout.strip() or local.stdout.strip() != remote.stdout.split()[0]:
-        errors.append("origin/main changed or cannot be verified at end of preflight")
+        errors.append("origin/master changed or cannot be verified at end of preflight")
     return errors
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--base", default="origin/main")
+    parser.add_argument("--base", default="origin/master")
     parser.add_argument("--body-file")
     parser.add_argument("--check-body", metavar="FILE",
                         help="Validate a PR body file against the contract only; no git or GitHub access")
@@ -264,7 +264,7 @@ def main():
         print(f"PR PREFLIGHT FAIL: {error}", file=sys.stderr)
     if errors:
         return 1
-    print("PR preflight OK: current main, ancestry, commits and clean worktree")
+    print("PR preflight OK: current master, ancestry, commits and clean worktree")
     return 0
 
 

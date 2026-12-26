@@ -38,7 +38,7 @@ BRANCH_REGEX = re.compile(
 SAFE_IDENTIFIER_REGEX = re.compile(r"^[a-zA-Z0-9_./-]+$")
 LABEL_REGEX = re.compile(r"^[a-zA-Z0-9_ -]+$")
 
-DEFAULT_BASE_REF = "origin/main"
+DEFAULT_BASE_REF = "origin/master"
 
 
 def sanitize_identifier(value, name="value"):
@@ -272,7 +272,7 @@ def run_local_preflight():
     print("⏳ [1/2] 正在執行本機 Commit 規範與職責分離審核...")
     linter_path = os.path.join(CURRENT_DIR, "lint_commits.py")
     if os.path.exists(linter_path):
-        res = subprocess.run([sys.executable, linter_path, "--base", "origin/main"], check=False)  # sourcery skip # nosec B603 # noqa: S603
+        res = subprocess.run([sys.executable, linter_path, "--base", "origin/master"], check=False)  # sourcery skip # nosec B603 # noqa: S603
         if res.returncode != 0:
             print("❌ 本地 Commit Linter 審核未通過，中斷 PR 提交。")
             sys.exit(1)
@@ -372,7 +372,7 @@ def main():
     # 3. create
     create_parser = subparsers.add_parser("create", help="本地完整驗證並使用 body-file 提交 PR")
     create_parser.add_argument("--title", required=True, help="PR 標題 (須符合 Conventional Commits 且 <= 72 字元)")
-    create_parser.add_argument("--base", default="main", help="目標基準分支 (預設 main)")
+    create_parser.add_argument("--base", default="master", help="目標基準分支 (預設 master)")
     create_parser.add_argument("--label", default="documentation", help="指定 PR 標籤 (預設 documentation)")
     create_parser.add_argument("--summary", default=None, help="自訂 Summary 描述")
     create_parser.add_argument("--changes-file", default=None, help="指定自訂 Changes Markdown 檔案路徑")

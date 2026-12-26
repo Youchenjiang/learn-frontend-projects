@@ -207,7 +207,7 @@ class TestLintBranchName(unittest.TestCase):
 
     def test_invalid_branch_names(self):
         invalid = [
-            "main",
+            "master",
             "my_feature",
             "random-branch",
             "FEAT/capital-type",
@@ -295,7 +295,7 @@ class TestSecurityGate(unittest.TestCase):
 
     def test_create_requires_custom_changes(self):
         class DummyArgs:
-            base = "main"
+            base = "master"
             skip_checks = True
             changes_file = None
             changes = None

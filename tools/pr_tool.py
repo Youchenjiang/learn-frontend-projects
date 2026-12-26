@@ -200,8 +200,8 @@ def print_status(repo, number, run=command):
         print(f"  CI {safe_terminal(check.get('name') or check.get('context') or '?')}: "
               f"{safe_terminal(check.get('conclusion') or check.get('state') or check.get('status') or 'UNKNOWN')}")
     unresolved = print_review(repo, number, run)
-    if pr.get("baseRefName") != "main" or unresolved:
-        print("Attention: base must be main and all findings must be addressed before merging.")
+    if pr.get("baseRefName") != "master" or unresolved:
+        print("Attention: base must be master and all findings must be addressed before merging.")
 
 
 def _check_run_details(repo, head_sha, run):
@@ -393,11 +393,11 @@ def _prepare(body_file, initial=False):
     from pr_preflight import _github_metadata, check
     if initial:
         from pr_preflight import validate_pr_body
-        # This is only a preview: the actual first push verifies remote main
+        # This is only a preview: the actual first push verifies remote master
         # and the exact object through the mandatory versioned hook.
         problems = validate_pr_body(body.read_text(encoding="utf-8"))
     else:
-        problems = check("origin/main", str(body), metadata=_github_metadata())
+        problems = check("origin/master", str(body), metadata=_github_metadata())
     for problem in problems:
         print(f"PR preflight FAIL: {safe_terminal(problem)}")
     if problems:

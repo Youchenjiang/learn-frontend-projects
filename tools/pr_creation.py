@@ -58,10 +58,10 @@ def current_branch(repo, branch):
         raise RuntimeError("remote branch is not the committed local HEAD")
     if _read(["git", "status", "--porcelain"]):
         raise RuntimeError("worktree is not clean")
-    base = _read(["git", "rev-parse", "origin/main"])
-    remote_main = _read(["git", "ls-remote", "--heads", "origin", "main"]).split()[0]
+    base = _read(["git", "rev-parse", "origin/master"])
+    remote_main = _read(["git", "ls-remote", "--heads", "origin", "master"]).split()[0]
     if base != remote_main:
-        raise RuntimeError("origin/main is stale; fetch and rebuild first")
+        raise RuntimeError("origin/master is stale; fetch and rebuild first")
     existing = json.loads(_read(["gh", "pr", "list", "--state", "all", "--head", branch,
                                  "--repo", repo, "--json", "number"]))
     if not isinstance(existing, list) or existing:
@@ -130,7 +130,7 @@ def create(repo, branch, *, title, body_file, label, milestone=None, assignee=No
         return {"preview": approval}
     if authorization != approval:
         raise ValueError("exact PR creation authorization required")
-    args = [executable("gh"), "pr", "create", "--repo", repo, "--base", "main",
+    args = [executable("gh"), "pr", "create", "--repo", repo, "--base", "master",
             "--head", branch, "--title", title, "--body-file", str(body), "--label", label]
     if milestone:
         args.extend(["--milestone", milestone])
@@ -153,6 +153,6 @@ def create(repo, branch, *, title, body_file, label, milestone=None, assignee=No
         raise RuntimeError("PR create returned no trusted PR number; inspect remote list before retry")
     details = json.loads(_read(["gh", "pr", "view", match.group(1), "--repo", repo,
                                 "--json", "number,headRefOid,baseRefName,url"]))
-    if details.get("headRefOid") != head or details.get("baseRefName") != "main":
+    if details.get("headRefOid") != head or details.get("baseRefName") != "master":
         raise RuntimeError("created PR state differs from authorized commit; stop for review")
     return {"created": details.get("url"), "head": head, "number": details.get("number")}

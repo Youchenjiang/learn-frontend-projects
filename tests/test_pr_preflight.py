@@ -181,7 +181,7 @@ class PrPreflightTests(unittest.TestCase):
     def test_pushed_ref_and_diff_failure_fail_closed(self, mock_git):
         def command(*args):
             values = {"branch": "feature/test", "rev-parse": "a" * 40,
-                      "ls-remote": "a" * 40 + "\trefs/heads/main\n"}
+                      "ls-remote": "a" * 40 + "\trefs/heads/master\n"}
             if args[0] == "branch":
                 return CompletedProcess(args, 0, values["branch"], "")
             if args[0] == "rev-parse":
@@ -192,7 +192,7 @@ class PrPreflightTests(unittest.TestCase):
                 return CompletedProcess(args, 128, "", "fatal")
             return CompletedProcess(args, 0, "", "")
         mock_git.side_effect = command
-        errors = _check_history("origin/main", "refs/heads/feature/other", "b" * 40)
+        errors = _check_history("origin/master", "refs/heads/feature/other", "b" * 40)
         self.assertIn("pushed branch does not match checked development branch", errors)
         self.assertIn("pushed object is not the validated HEAD", errors)
         self.assertIn("cannot verify branch changes against base", errors)
@@ -228,7 +228,7 @@ class PrPreflightTests(unittest.TestCase):
 
     @patch("pr_preflight.git", side_effect=TimeoutExpired("git", 30))
     def test_timeout_fails_closed(self, _mock_git):
-        self.assertTrue(any("Git operation failed" in error for error in check("origin/main")))
+        self.assertTrue(any("Git operation failed" in error for error in check("origin/master")))
 
     @patch("pr_preflight._check_history", return_value=[])
     @patch("pr_preflight.git")
@@ -244,12 +244,12 @@ class PrPreflightTests(unittest.TestCase):
                 if args[0] == "status":
                     return CompletedProcess(args, 128, "", "fatal")
                 if args[0] == "ls-remote":
-                    return CompletedProcess(args, 0, "b" * 40 + "\trefs/heads/main\n", "")
+                    return CompletedProcess(args, 0, "b" * 40 + "\trefs/heads/master\n", "")
                 return CompletedProcess(args, 0, "a" * 40 + "\n", "")
             mock_git.side_effect = command
-            errors = check("origin/main", body_file)
+            errors = check("origin/master", body_file)
             self.assertIn("cannot read worktree status", errors)
-            self.assertIn("origin/main changed or cannot be verified at end of preflight", errors)
+            self.assertIn("origin/master changed or cannot be verified at end of preflight", errors)
 
 
 class PrePushHookRefTests(unittest.TestCase):
@@ -275,9 +275,9 @@ class PrePushHookRefTests(unittest.TestCase):
     def test_destination_main_master_and_ref_remapping_rejected(self):
         sha = "a" * 40
         for source, destination in (
-            ("refs/heads/main", "refs/heads/main"),
             ("refs/heads/master", "refs/heads/master"),
-            ("refs/heads/feature/example", "refs/heads/main"),
+            ("refs/heads/master", "refs/heads/master"),
+            ("refs/heads/feature/example", "refs/heads/master"),
             ("refs/heads/feature/example", "refs/heads/feature/different"),
             ("refs/tags/v1.2.3.0", "refs/heads/feature/example"),
         ):
