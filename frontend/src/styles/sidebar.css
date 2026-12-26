@@ -164,16 +164,26 @@
     padding: 8px 12px;
   }
 
+  /* 點過的項目在手機上會一直停在 :hover，不要跟著上移 */
+  .sidebar .project-item:hover {
+    transform: none;
+  }
+
   .sidebar .project-icon {
     margin: 0 15px 0 0;
   }
 
-  .sidebar .project-text {
+  /* 要連同 expanded、transitioning 一起寫，否則電腦版的 margin 權重較高，
+     文字會在選單開關時位移 5px 再跳回來 */
+  .sidebar .project-text,
+  .sidebar.expanded .project-text,
+  .sidebar.transitioning .project-text {
     flex: 1;
     width: auto;
     margin-left: 0;
     opacity: 1;
     transform: none;
+    transition: none;
     text-align: left;
   }
 
