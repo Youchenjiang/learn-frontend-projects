@@ -199,6 +199,11 @@ footer p {
 
 /* 響應式設計 */
 @media (max-width: 768px) {
+    /* 主框架載入後會替 body 加上行內 padding，地圖不會跟著縮小而超出右邊 */
+    body {
+        padding: 0 !important;
+    }
+
     .map-container {
         flex-direction: column;
     }
