@@ -25,13 +25,26 @@
     "chore"
   ],
   "build": {
-    "lint": "npm run lint",
-    "test": "npm test",
-    "build": "npm run build"
+    "lint": "cd frontend && npm run lint",
+    "test": "cd frontend && npm test -- --watchAll=false --passWithNoTests",
+    "build": "cd frontend && npm run build"
   },
   "release": {
     "strategy": "none",
     "versionFile": "",
     "syncFiles": []
+  },
+  "hygiene": {
+    "allowedRootDirs": [
+      "backend",
+      "frontend"
+    ],
+    "allowedRootFiles": [
+      "CLEANUP_GUIDE.md",
+      "PR_SECURITY_FIX.md",
+      "README_zh.md",
+      "SETUP.md",
+      "cleanup.ps1"
+    ]
   }
 }

@@ -15,7 +15,7 @@
 # 3. 支援手動觸發（workflow_dispatch）。
 #
 # 【支援語言與自訂】
-# 預設分析直譯式語言：[javascript-typescript, python]。
+# 分析 frontend/ (javascript-typescript)、tools/ (python) 與 backend/ (go，由 autobuild 自動建置)。
 # 如專案使用編譯式語言（如 C#、Java、C/C++），需依專案技術棧在步驟中加入建置指令 (Build Step)。
 #
 # 【掃描結果】
@@ -48,7 +48,7 @@ jobs:
       fail-fast: false
       matrix:
         # CodeQL 支援語言: c-cpp, csharp, go, java-kotlin, javascript-typescript, python, ruby, swift
-        language: [javascript-typescript, python]
+        language: [javascript-typescript, python, go]
 
     steps:
       - name: Checkout repository

@@ -31,19 +31,24 @@ jobs:
         uses: actions/checkout@v4
 
       # /* CI_STEPS_PLACEHOLDER_START */
+      # The Node project lives in frontend/, so every step runs there.
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then npm ci;
-          elif [ -f package.json ]; then npm install; fi
+        working-directory: frontend
+        run: npm ci
       - name: Code Quality (Lint)
-        run: if [ -f package.json ]; then npm run lint --if-present; fi
+        working-directory: frontend
+        run: npm run lint
       - name: Run Tests
-        run: if [ -f package.json ]; then npm test --if-present; fi
+        working-directory: frontend
+        # react-scripts exits 1 when no test file exists yet.
+        run: npm test -- --watchAll=false --passWithNoTests
       - name: Build Project
-        run: if [ -f package.json ]; then npm run build --if-present; fi
+        working-directory: frontend
+        run: npm run build
       # /* CI_STEPS_PLACEHOLDER_END */
