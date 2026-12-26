@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # /* CI_STEPS_PLACEHOLDER_START */
       # The Node project lives in frontend/, so every step runs there.
