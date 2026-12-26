@@ -2,7 +2,7 @@
   "name": "frontend",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://youchenjiang.github.io/Project-List/",
+  "homepage": "https://youchenjiang.github.io/learn-frontend-projects/",
   "dependencies": {
     "@svgr/webpack": "^6.0.0",
     "@testing-library/dom": "^10.4.0",

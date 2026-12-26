@@ -48,7 +48,7 @@
 ## 專案結構
 
 ```text
-Project-List/
+learn-frontend-projects/
 ├── frontend/              # 前端React應用
 │   ├── node_modules/      # 依賴項
 │   ├── public/            # 靜態檔案和資源
@@ -121,8 +121,8 @@ Project-List/
 1. **複製倉庫**
 
    ```bash
-   git clone https://github.com/Youchenjiang/Project-List.git
-   cd Project-List
+   git clone https://github.com/Youchenjiang/learn-frontend-projects.git
+   cd learn-frontend-projects
    ```
 
 2. **安裝依賴並啟動應用**
