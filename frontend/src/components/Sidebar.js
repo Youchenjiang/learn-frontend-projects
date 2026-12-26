@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useProject } from '../context/ProjectContext';
 import '../styles/sidebar.css';
 
-const Sidebar = () => {
+const Sidebar = ({ isMenuOpen, onSelect }) => {
     const { projects, setSelectedProject } = useProject();
     const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);
     const [isTransitioning, setIsTransitioning] = useState(false);
@@ -18,22 +18,30 @@ const Sidebar = () => {
             const timer = setTimeout(() => setIsTransitioning(false), 300);
             return () => clearTimeout(timer);
         }
-    }, [isSidebarExpanded]);    // 處理專案介紹顯示
+    }, [isSidebarExpanded, isMenuOpen]);    // 處理專案介紹顯示
     const { setShowProjectInfo } = useProject();
     const handleProjectInfoClick = () => {
         setSelectedProject(null);
         setShowProjectInfo(true);
+        onSelect?.();
     };
+    const handleProjectClick = (projectPath) => {
+        setSelectedProject(projectPath);
+        onSelect?.();
+    };
+    const showText = isMenuOpen || isSidebarExpanded || isTransitioning;
 
     return (
-        <nav className={`sidebar ${isSidebarExpanded ? 'expanded' : ''} ${isTransitioning ? 'transitioning' : ''}`} 
+        <nav id="project-menu"
+             aria-label="專案選單"
+             className={`sidebar ${isSidebarExpanded ? 'expanded' : ''} ${isTransitioning ? 'transitioning' : ''} ${isMenuOpen ? 'menu-open' : ''}`} 
              onMouseEnter={() => setIsSidebarExpanded(true)}
              onMouseLeave={() => setIsSidebarExpanded(false)}>
             <div className="sidebar-content">
                 <div className="project-list">
                     <button 
                         className="project-item home-button"
-                        onClick={() => setSelectedProject(null)}
+                        onClick={() => handleProjectClick(null)}
                         style={{
                             display: 'flex',
                             alignItems: 'center',
@@ -46,7 +54,7 @@ const Sidebar = () => {
                         }}
                     >
                         <div className="project-icon">🏠</div>
-                        {(isSidebarExpanded || isTransitioning) && (
+                        {showText && (
                             <div className="project-text">
                                 <h3>回首頁</h3>
                                 <p>返回歡迎頁面</p>
@@ -69,7 +77,7 @@ const Sidebar = () => {
                         }}
                     >
                         <div className="project-icon">ℹ️</div>
-                        {(isSidebarExpanded || isTransitioning) && (
+                        {showText && (
                             <div className="project-text">
                                 <h3>專案介紹</h3>
                                 <p>查看完整專案說明文件</p>
@@ -82,7 +90,7 @@ const Sidebar = () => {
                         <button 
                             key={project.id}
                             className="project-item"
-                            onClick={() => setSelectedProject(project.path)}
+                            onClick={() => handleProjectClick(project.path)}
                             style={{
                                 display: 'flex',
                                 alignItems: 'center',
@@ -95,7 +103,7 @@ const Sidebar = () => {
                             }}
                         >
                             <div className="project-icon">{project.icon}</div>
-                            {(isSidebarExpanded || isTransitioning) && (
+                            {showText && (
                                 <div className="project-text">
                                     <h3>{project.name}</h3>
                                     <p>{project.description}</p>
