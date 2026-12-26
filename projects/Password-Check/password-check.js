@@ -44,7 +44,9 @@ const HIBP_CONFIG = {
     API_URL: 'https://api.pwnedpasswords.com/range/',
     HASH_PREFIX_LENGTH: 5,
     LINE_SEPARATOR: "\r\n",
-    HASH_COUNT_SEPARATOR: ':'
+    HASH_COUNT_SEPARATOR: ':',
+    // 正常回應的每一行都是「35 碼雜湊後綴:次數」
+    VALID_LINE: /^[0-9A-F]{35}:\d+$/im
 };
 
 // 硬體配置設定 - 基於實際測試數據和公開基準
@@ -170,6 +172,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     // 密碼已外洩
                     hibpResult.textContent = `⚠️ 警告！此密碼在 HIBP 資料庫出現 ${result.count.toLocaleString('zh-TW')} 次，已被外洩不建議使用`;
                     hibpResult.className = 'result-section danger';
+                } else if (result.error) {
+                    // 查詢失敗，不能當作未外洩
+                    hibpResult.textContent = '❓ 查詢失敗，沒有取得 HIBP 的結果，無法判斷此密碼是否外洩，請稍後再試';
+                    hibpResult.className = 'result-section warning';
                 } else {
                     // 密碼未外洩
                     hibpResult.textContent = '✅ 呼~ HIBP 資料庫未收錄此密碼';
@@ -197,7 +203,15 @@ document.addEventListener('DOMContentLoaded', function () {
             // 只傳送雜湊的前5碼到伺服器，保護用戶隱私
             // 伺服器會回傳所有以這5碼開頭的雜湊後綴清單
             const response = await fetch(`${HIBP_CONFIG.API_URL}${prefix}`);
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
             const text = await response.text();
+
+            // 每個前綴都應該有資料，內容不是雜湊清單就代表查詢沒有成功
+            if (!HIBP_CONFIG.VALID_LINE.test(text)) {
+                throw new Error('回應內容不是 HIBP 的雜湊清單');
+            }
 
             // 在本地比對完整雜湊，確保準確性
             // 格式：雜湊後綴:出現次數
